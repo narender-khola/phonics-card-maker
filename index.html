@@ -421,8 +421,13 @@ function addCustomWord(){
   const val = inp.value.trim();
   if(!val) return;
   const name = val.charAt(0).toUpperCase() + val.slice(1);
-  if(state.words.find(w=>w.name.toLowerCase()===name.toLowerCase())){ inp.value=''; return; }
-  document.getElementById('words').appendChild(makeChip(name, val, true));
+  const words = document.getElementById('words');
+  const existing = Array.from(words.children).find(c=>c.textContent.toLowerCase()===name.toLowerCase());
+  if(existing){
+    if(!existing.classList.contains('on')) existing.click();
+  } else {
+    words.appendChild(makeChip(name, val, true));
+  }
   document.getElementById('findBtn').disabled = false;
   inp.value=''; inp.focus();
 }
